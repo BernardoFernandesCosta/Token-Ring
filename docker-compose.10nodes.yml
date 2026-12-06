@@ -1,0 +1,150 @@
+services:
+  node5:
+    build: .
+    container_name: node5
+    command: ./bin/node
+    environment:
+      - NODE_ID=5
+      - NEXT_HOST=node6
+      - OBSERVER_HOST=observer
+      - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [observer]
+    networks: [cluster_sync_net]
+
+  node6:
+    build: .
+    container_name: node6
+    command: ./bin/node
+    environment:
+      - NODE_ID=6
+      - NEXT_HOST=node7
+      - OBSERVER_HOST=observer
+      - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [observer]
+    networks: [cluster_sync_net]
+
+  node7:
+    build: .
+    container_name: node7
+    command: ./bin/node
+    environment:
+      - NODE_ID=7
+      - NEXT_HOST=node8
+      - OBSERVER_HOST=observer
+      - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [observer]
+    networks: [cluster_sync_net]
+
+  node8:
+    build: .
+    container_name: node8
+    command: ./bin/node
+    environment:
+      - NODE_ID=8
+      - NEXT_HOST=node9
+      - OBSERVER_HOST=observer
+      - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [observer]
+    networks: [cluster_sync_net]
+
+  node9:
+    build: .
+    container_name: node9
+    command: ./bin/node
+    environment:
+      - NODE_ID=9
+      - NEXT_HOST=node0
+      - OBSERVER_HOST=observer
+      - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [observer]
+    networks: [cluster_sync_net]
+
+  client5:
+    build: .
+    container_name: client5
+    command: ./bin/client
+    environment:
+      - CLIENT_ID=5
+      - TARGET_NODE_HOST=node5
+      - NUM_REQUESTS=${OTHER_REQS:-10}
+      - MIN_SLEEP_MS=${MIN_SLEEP_MS:-0}
+      - MAX_SLEEP_MS=${MAX_SLEEP_MS:-0}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [node5, node6, node7, node8, node9]
+    networks: [cluster_sync_net]
+
+  client6:
+    build: .
+    container_name: client6
+    command: ./bin/client
+    environment:
+      - CLIENT_ID=6
+      - TARGET_NODE_HOST=node6
+      - NUM_REQUESTS=${OTHER_REQS:-10}
+      - MIN_SLEEP_MS=${MIN_SLEEP_MS:-0}
+      - MAX_SLEEP_MS=${MAX_SLEEP_MS:-0}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [node5, node6, node7, node8, node9]
+    networks: [cluster_sync_net]
+
+  client7:
+    build: .
+    container_name: client7
+    command: ./bin/client
+    environment:
+      - CLIENT_ID=7
+      - TARGET_NODE_HOST=node7
+      - NUM_REQUESTS=${OTHER_REQS:-10}
+      - MIN_SLEEP_MS=${MIN_SLEEP_MS:-0}
+      - MAX_SLEEP_MS=${MAX_SLEEP_MS:-0}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [node5, node6, node7, node8, node9]
+    networks: [cluster_sync_net]
+
+  client8:
+    build: .
+    container_name: client8
+    command: ./bin/client
+    environment:
+      - CLIENT_ID=8
+      - TARGET_NODE_HOST=node8
+      - NUM_REQUESTS=${OTHER_REQS:-10}
+      - MIN_SLEEP_MS=${MIN_SLEEP_MS:-0}
+      - MAX_SLEEP_MS=${MAX_SLEEP_MS:-0}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [node5, node6, node7, node8, node9]
+    networks: [cluster_sync_net]
+
+  client9:
+    build: .
+    container_name: client9
+    command: ./bin/client
+    environment:
+      - CLIENT_ID=9
+      - TARGET_NODE_HOST=node9
+      - NUM_REQUESTS=${OTHER_REQS:-10}
+      - MIN_SLEEP_MS=${MIN_SLEEP_MS:-0}
+      - MAX_SLEEP_MS=${MAX_SLEEP_MS:-0}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
+    depends_on: [node5, node6, node7, node8, node9]
+    networks: [cluster_sync_net]

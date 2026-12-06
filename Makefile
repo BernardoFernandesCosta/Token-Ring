@@ -1,47 +1,55 @@
-.PHONY: build run-normal run-contention run-unequal run-nosync run-visual stop clean
+.PHONY: build demo-mutex demo-nosync demo-sem2 demo-sem3 demo-10nodes run-all verify analyze stop clean
 
 build:
-	mkdir -p logs
+	mkdir -p logs results/charts
 	docker compose build
 
-# Modo Limpo para Apresentacao: Mostra o Anel Visual e a Tabela Final com menos poluicao na tela
-run-visual: build
-	SYNC_ENABLED=1 VERBOSE_LOGS=0 C0_REQS=10 OTHER_REQS=10 \
-	C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=0 MAX_SLEEP_MS=0 \
+demo-mutex: build
+	NUM_NODES=5 NODE4_NEXT_HOST=node0 RUN_NAME=demo_mutex EXP_TYPE=contention_5 \
+	SYNC_ENABLED=1 NUM_TOKENS=1 BASE_SEED=101 VERBOSE_LOGS=0 \
+	C0_REQS=10 OTHER_REQS=10 C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=0 MAX_SLEEP_MS=0 \
 	docker compose up --exit-code-from observer
-	docker compose down
+	docker compose down --remove-orphans
 
-# 1. Carga Normal (Logs completos + Tabela Final garantida)
-run-normal: build
-	SYNC_ENABLED=1 VERBOSE_LOGS=1 C0_REQS=10 OTHER_REQS=10 \
-	C0_MIN_SLEEP=1000 C0_MAX_SLEEP=5000 MIN_SLEEP_MS=1000 MAX_SLEEP_MS=5000 \
-	docker compose up --exit-code-from observer | tee logs/experimento_carga_normal.log
-	docker compose down
+demo-nosync: build
+	NUM_NODES=5 NODE4_NEXT_HOST=node0 RUN_NAME=demo_nosync EXP_TYPE=nosync \
+	SYNC_ENABLED=0 NUM_TOKENS=1 BASE_SEED=101 VERBOSE_LOGS=0 \
+	C0_REQS=10 OTHER_REQS=10 C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=0 MAX_SLEEP_MS=0 \
+	docker compose up --exit-code-from observer || true
+	docker compose down --remove-orphans
 
-# 2. Alta Contencao (Disputa maxima sem sleep entre pedidos)
-run-contention: build
-	SYNC_ENABLED=1 VERBOSE_LOGS=1 C0_REQS=15 OTHER_REQS=15 \
-	C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=0 MAX_SLEEP_MS=0 \
-	docker compose up --exit-code-from observer | tee logs/experimento_alta_contencao.log
-	docker compose down
+demo-sem2: build
+	NUM_NODES=5 NODE4_NEXT_HOST=node0 RUN_NAME=demo_sem2 EXP_TYPE=semaphore_k2 \
+	SYNC_ENABLED=1 NUM_TOKENS=2 BASE_SEED=101 VERBOSE_LOGS=0 \
+	C0_REQS=12 OTHER_REQS=12 C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=0 MAX_SLEEP_MS=0 \
+	docker compose up --exit-code-from observer
+	docker compose down --remove-orphans
 
-# 3. Carga Desigual (Cliente 0 faz 30 pedidos sem pausa vs 10 dos demais)
-run-unequal: build
-	SYNC_ENABLED=1 VERBOSE_LOGS=1 C0_REQS=30 OTHER_REQS=10 \
-	C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=1000 MAX_SLEEP_MS=5000 \
-	docker compose up --exit-code-from observer | tee logs/experimento_carga_desigual.log
-	docker compose down
+demo-sem3: build
+	NUM_NODES=5 NODE4_NEXT_HOST=node0 RUN_NAME=demo_sem3 EXP_TYPE=semaphore_k3 \
+	SYNC_ENABLED=1 NUM_TOKENS=3 BASE_SEED=101 VERBOSE_LOGS=0 \
+	C0_REQS=12 OTHER_REQS=12 C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=0 MAX_SLEEP_MS=0 \
+	docker compose up --exit-code-from observer
+	docker compose down --remove-orphans
 
-# 4. Sem Sincronizacao (Mostra colisoes em vermelho no anel)
-run-nosync: build
-	SYNC_ENABLED=0 VERBOSE_LOGS=0 C0_REQS=10 OTHER_REQS=10 \
-	C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=0 MAX_SLEEP_MS=0 \
-	docker compose up --exit-code-from observer | tee logs/experimento_sem_sincronizacao.log
-	docker compose down
+demo-10nodes: build
+	NUM_NODES=10 NODE4_NEXT_HOST=node5 RUN_NAME=demo_10nodes EXP_TYPE=contention_10 \
+	SYNC_ENABLED=1 NUM_TOKENS=1 BASE_SEED=101 VERBOSE_LOGS=0 \
+	C0_REQS=10 OTHER_REQS=10 C0_MIN_SLEEP=0 C0_MAX_SLEEP=0 MIN_SLEEP_MS=0 MAX_SLEEP_MS=0 \
+	docker compose -f docker-compose.yml -f docker-compose.10nodes.yml up --exit-code-from observer
+	docker compose -f docker-compose.yml -f docker-compose.10nodes.yml down --remove-orphans
+
+run-all:
+	./scripts/run_all.sh
+
+verify:
+	python3 scripts/verify_logs.py
+
+analyze: verify
+	.venv/bin/python scripts/analyze_results.py
 
 stop:
-	docker compose down
+	docker compose -f docker-compose.yml -f docker-compose.10nodes.yml down --remove-orphans
 
-clean:
-	docker compose down --rmi local -v
-	rm -rf logs/
+clean: stop
+	rm -rf logs/* results/*

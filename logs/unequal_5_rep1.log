@@ -1,0 +1,369 @@
+ Network token-ring_cluster_sync_net Creating 
+ Network token-ring_cluster_sync_net Created 
+ Container observer Creating 
+ Container observer Created 
+ Container node4 Creating 
+ Container node1 Creating 
+ Container node2 Creating 
+ Container node0 Creating 
+ Container node3 Creating 
+ Container node1 Created 
+ Container node0 Created 
+ Container node4 Created 
+ Container node3 Created 
+ Container node2 Created 
+ Container client4 Creating 
+ Container client1 Creating 
+ Container client0 Creating 
+ Container client2 Creating 
+ Container client3 Creating 
+ Container client4 Created 
+ Container client0 Created 
+ Container client1 Created 
+ Container client2 Created 
+ Container client3 Created 
+Attaching to client0, client1, client2, client3, client4, node0, node1, node2, node3, node4, observer
+ Container observer Starting 
+observer  | [1;36m================================================================================
+observer  |  [23:01:50.919] OBSERVADOR | Run=unequal_5_rep1 | Nos=5 | Limite K=1 | Sync=ON | Seed=101
+observer  | ================================================================================
+ Container observer Started 
+ Container node3 Starting 
+ Container node4 Starting 
+ Container node2 Starting 
+ Container node1 Starting 
+ Container node0 Starting 
+ Container node1 Started 
+ Container node3 Started 
+ Container node0 Started 
+ Container node4 Started 
+ Container node2 Started 
+ Container client1 Starting 
+ Container client2 Starting 
+ Container client0 Starting 
+ Container client4 Starting 
+ Container client3 Starting 
+ Container client4 Started 
+ Container client1 Started 
+ Container client2 Started 
+ Container client3 Started 
+ Container client0 Started 
+node0     | [1;35m🚀 [23:01:53.237] [NO 0] Injetando 1 token(s) no anel -> node1
+observer  | [0m
+observer  | [1;32m🔒 [23:01:54.590] [BEGIN] No=4 | Req=C4-S1 | Token#1 (Seq=114) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+observer  | [1;33m🔓 [23:01:55.479] [END]   No=4 | Req=C4-S1 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:01:55.481] [BEGIN] No=0 | Req=C0-S1 | Token#1 (Seq=115) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:01:56.410] [END]   No=0 | Req=C0-S1 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:01:56.412] [BEGIN] No=1 | Req=C1-S1 | Token#1 (Seq=116) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:01:56.857] [END]   No=1 | Req=C1-S1 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:01:56.859] [BEGIN] No=2 | Req=C2-S1 | Token#1 (Seq=117) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:01:57.080] [END]   No=2 | Req=C2-S1 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:01:57.083] [BEGIN] No=3 | Req=C3-S1 | Token#1 (Seq=118) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:01:57.510] [END]   No=3 | Req=C3-S1 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:01:57.524] [BEGIN] No=0 | Req=C0-S2 | Token#1 (Seq=120) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:01:58.215] [END]   No=0 | Req=C0-S2 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:01:58.265] [BEGIN] No=0 | Req=C0-S3 | Token#1 (Seq=125) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:01:59.127] [END]   No=0 | Req=C0-S3 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:01:59.165] [BEGIN] No=4 | Req=C4-S2 | Token#1 (Seq=129) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+observer  | [1;33m🔓 [23:01:59.668] [END]   No=4 | Req=C4-S2 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:01:59.670] [BEGIN] No=0 | Req=C0-S4 | Token#1 (Seq=130) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:00.147] [END]   No=0 | Req=C0-S4 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:00.163] [BEGIN] No=2 | Req=C2-S2 | Token#1 (Seq=132) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:01.150] [END]   No=2 | Req=C2-S2 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:01.152] [BEGIN] No=3 | Req=C3-S2 | Token#1 (Seq=133) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:01.838] [END]   No=3 | Req=C3-S2 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:01.851] [BEGIN] No=0 | Req=C0-S5 | Token#1 (Seq=135) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:02.236] [END]   No=0 | Req=C0-S5 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:02.238] [BEGIN] No=1 | Req=C1-S2 | Token#1 (Seq=136) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:02.883] [END]   No=1 | Req=C1-S2 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:02.919] [BEGIN] No=0 | Req=C0-S6 | Token#1 (Seq=140) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:03.410] [END]   No=0 | Req=C0-S6 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:03.459] [BEGIN] No=0 | Req=C0-S7 | Token#1 (Seq=145) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:04.235] [END]   No=0 | Req=C0-S7 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:04.248] [BEGIN] No=2 | Req=C2-S3 | Token#1 (Seq=147) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:05.127] [END]   No=2 | Req=C2-S3 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:05.129] [BEGIN] No=3 | Req=C3-S3 | Token#1 (Seq=148) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:06.080] [END]   No=3 | Req=C3-S3 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:06.082] [BEGIN] No=4 | Req=C4-S3 | Token#1 (Seq=149) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+observer  | [1;33m🔓 [23:02:06.544] [END]   No=4 | Req=C4-S3 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:06.546] [BEGIN] No=0 | Req=C0-S8 | Token#1 (Seq=150) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:07.045] [END]   No=0 | Req=C0-S8 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:07.094] [BEGIN] No=0 | Req=C0-S9 | Token#1 (Seq=155) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:08.047] [END]   No=0 | Req=C0-S9 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:08.049] [BEGIN] No=1 | Req=C1-S3 | Token#1 (Seq=156) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:08.576] [END]   No=1 | Req=C1-S3 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:08.615] [BEGIN] No=0 | Req=C0-S10 | Token#1 (Seq=160) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:08.992] [END]   No=0 | Req=C0-S10 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:09.042] [BEGIN] No=0 | Req=C0-S11 | Token#1 (Seq=165) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:09.997] [END]   No=0 | Req=C0-S11 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:10.011] [BEGIN] No=2 | Req=C2-S4 | Token#1 (Seq=167) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:10.508] [END]   No=2 | Req=C2-S4 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:10.510] [BEGIN] No=3 | Req=C3-S4 | Token#1 (Seq=168) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:10.757] [END]   No=3 | Req=C3-S4 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:10.759] [BEGIN] No=4 | Req=C4-S4 | Token#1 (Seq=169) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+observer  | [1;33m🔓 [23:02:11.371] [END]   No=4 | Req=C4-S4 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:11.373] [BEGIN] No=0 | Req=C0-S12 | Token#1 (Seq=170) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:12.092] [END]   No=0 | Req=C0-S12 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:12.094] [BEGIN] No=1 | Req=C1-S4 | Token#1 (Seq=171) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:12.796] [END]   No=1 | Req=C1-S4 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:12.832] [BEGIN] No=0 | Req=C0-S13 | Token#1 (Seq=175) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:13.483] [END]   No=0 | Req=C0-S13 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:13.497] [BEGIN] No=2 | Req=C2-S5 | Token#1 (Seq=177) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:14.124] [END]   No=2 | Req=C2-S5 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:14.136] [BEGIN] No=4 | Req=C4-S5 | Token#1 (Seq=179) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+observer  | [1;33m🔓 [23:02:14.765] [END]   No=4 | Req=C4-S5 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:14.766] [BEGIN] No=0 | Req=C0-S14 | Token#1 (Seq=180) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:15.504] [END]   No=0 | Req=C0-S14 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:15.530] [BEGIN] No=3 | Req=C3-S5 | Token#1 (Seq=183) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:16.339] [END]   No=3 | Req=C3-S5 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:16.353] [BEGIN] No=0 | Req=C0-S15 | Token#1 (Seq=185) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:16.881] [END]   No=0 | Req=C0-S15 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:16.883] [BEGIN] No=1 | Req=C1-S5 | Token#1 (Seq=186) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:17.090] [END]   No=1 | Req=C1-S5 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:17.093] [BEGIN] No=2 | Req=C2-S6 | Token#1 (Seq=187) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:18.008] [END]   No=2 | Req=C2-S6 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:18.021] [BEGIN] No=4 | Req=C4-S6 | Token#1 (Seq=189) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+observer  | [1;33m🔓 [23:02:18.747] [END]   No=4 | Req=C4-S6 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:18.749] [BEGIN] No=0 | Req=C0-S16 | Token#1 (Seq=190) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:19.350] [END]   No=0 | Req=C0-S16 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:19.378] [BEGIN] No=3 | Req=C3-S6 | Token#1 (Seq=193) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:20.063] [END]   No=3 | Req=C3-S6 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:20.076] [BEGIN] No=0 | Req=C0-S17 | Token#1 (Seq=195) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:20.721] [END]   No=0 | Req=C0-S17 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:20.723] [BEGIN] No=1 | Req=C1-S6 | Token#1 (Seq=196) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:21.411] [END]   No=1 | Req=C1-S6 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:21.448] [BEGIN] No=0 | Req=C0-S18 | Token#1 (Seq=200) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:21.967] [END]   No=0 | Req=C0-S18 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:22.012] [BEGIN] No=0 | Req=C0-S19 | Token#1 (Seq=205) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:22.268] [END]   No=0 | Req=C0-S19 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:22.316] [BEGIN] No=0 | Req=C0-S20 | Token#1 (Seq=210) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:22.879] [END]   No=0 | Req=C0-S20 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:22.891] [BEGIN] No=2 | Req=C2-S7 | Token#1 (Seq=212) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:23.230] [END]   No=2 | Req=C2-S7 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:23.246] [BEGIN] No=4 | Req=C4-S7 | Token#1 (Seq=214) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+observer  | [1;33m🔓 [23:02:23.768] [END]   No=4 | Req=C4-S7 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:23.770] [BEGIN] No=0 | Req=C0-S21 | Token#1 (Seq=215) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:24.692] [END]   No=0 | Req=C0-S21 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:24.694] [BEGIN] No=1 | Req=C1-S7 | Token#1 (Seq=216) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:25.490] [END]   No=1 | Req=C1-S7 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:25.492] [BEGIN] No=2 | Req=C2-S8 | Token#1 (Seq=217) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:26.066] [END]   No=2 | Req=C2-S8 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:26.068] [BEGIN] No=3 | Req=C3-S7 | Token#1 (Seq=218) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:26.402] [END]   No=3 | Req=C3-S7 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:26.416] [BEGIN] No=0 | Req=C0-S22 | Token#1 (Seq=220) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:26.645] [END]   No=0 | Req=C0-S22 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:26.697] [BEGIN] No=0 | Req=C0-S23 | Token#1 (Seq=225) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:27.155] [END]   No=0 | Req=C0-S23 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:27.205] [BEGIN] No=0 | Req=C0-S24 | Token#1 (Seq=230) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:27.914] [END]   No=0 | Req=C0-S24 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:27.953] [BEGIN] No=4 | Req=C4-S8 | Token#1 (Seq=234) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+observer  | [1;33m🔓 [23:02:28.446] [END]   No=4 | Req=C4-S8 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:28.447] [BEGIN] No=0 | Req=C0-S25 | Token#1 (Seq=235) | Ativos=1/1[0m
+observer  |    Anel (5 nos): [1;32m[P0 EM R][0m->(P1)->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:29.391] [END]   No=0 | Req=C0-S25 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:29.394] [BEGIN] No=1 | Req=C1-S8 | Token#1 (Seq=236) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;36mℹ️  [23:02:29.395] [STATUS] No 0 concluiu (1/5 nos finalizados)
+[Kclient0 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container client3 Stopping 
+ Container client4 Stopping 
+ Container client1 Stopping 
+ Container client2 Stopping 
+ Container client0 Stopping 
+ Container client0 Stopped 
+observer  | [0m[1;33m🔓 [23:02:29.793] [END]   No=1 | Req=C1-S8 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:29.795] [BEGIN] No=2 | Req=C2-S9 | Token#1 (Seq=237) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:30.232] [END]   No=2 | Req=C2-S9 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:30.234] [BEGIN] No=3 | Req=C3-S8 | Token#1 (Seq=238) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:30.584] [END]   No=3 | Req=C3-S8 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:30.851] [BEGIN] No=1 | Req=C1-S9 | Token#1 (Seq=261) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:31.746] [END]   No=1 | Req=C1-S9 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:31.748] [BEGIN] No=2 | Req=C2-S10 | Token#1 (Seq=262) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->[1;32m[P2 EM R][0m->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:32.409] [END]   No=2 | Req=C2-S10 | Token#1 | Ativos=0/1[0m
+observer  | [1;36mℹ️  [23:02:32.412] [STATUS] No 2 concluiu (2/5 nos finalizados)
+observer  | [0m
+observer  | [1;32m🔒 [23:02:32.422] [BEGIN] No=4 | Req=C4-S9 | Token#1 (Seq=264) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+ Container client2 Stopped 
+[Kclient2 exited with code 0
+observer  | [1;33m🔓 [23:02:33.269] [END]   No=4 | Req=C4-S9 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:34.261] [BEGIN] No=3 | Req=C3-S9 | Token#1 (Seq=348) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:34.672] [END]   No=3 | Req=C3-S9 | Token#1 | Ativos=0/1[0m
+observer  | 
+observer  | [1;32m🔒 [23:02:36.318] [BEGIN] No=1 | Req=C1-S10 | Token#1 (Seq=486) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->[1;32m[P1 EM R][0m->(P2)->(P3)->(P4)->(P0)
+observer  | [1;33m🔓 [23:02:37.254] [END]   No=1 | Req=C1-S10 | Token#1 | Ativos=0/1[0m
+observer  | [1;36mℹ️  [23:02:37.257] [STATUS] No 1 concluiu (3/5 nos finalizados)
+observer  | [0m
+observer  | [1;32m🔒 [23:02:37.268] [BEGIN] No=3 | Req=C3-S10 | Token#1 (Seq=488) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->[1;32m[P3 EM R][0m->(P4)->(P0)
+ Container client1 Stopped 
+[Kclient1 exited with code 0
+observer  | [1;33m🔓 [23:02:38.178] [END]   No=3 | Req=C3-S10 | Token#1 | Ativos=0/1[0m
+observer  | [1;36mℹ️  [23:02:38.193] [STATUS] No 3 concluiu (4/5 nos finalizados)
+observer  | [0m
+observer  | [1;32m🔒 [23:02:38.193] [BEGIN] No=4 | Req=C4-S10 | Token#1 (Seq=489) | Ativos=1/1[0m
+observer  |    Anel (5 nos): (P0)->(P1)->(P2)->(P3)->[1;32m[P4 EM R][0m->(P0)
+ Container client3 Stopped 
+[Kclient3 exited with code 0
+observer  | [1;33m🔓 [23:02:38.417] [END]   No=4 | Req=C4-S10 | Token#1 | Ativos=0/1[0m
+observer  | [1;36mℹ️  [23:02:38.419] [STATUS] No 4 concluiu (5/5 nos finalizados)
+observer  | [0m
+observer  | [1;36m╔══════════════════════════════════════════════════════════════════════════════╗
+observer  | ║                 RELATÓRIO FINAL DO VERIFICADOR (unequal_5_rep1    )         ║
+observer  | ╠══════════════════════════════════════════════════════════════════════════════╣
+observer  | [0m║ Propriedade (Ativos <= 1) : [1;32m✅ APROVADO (0 violações | Pico simultâneo=1/1)[0m ║
+observer  | ║ Pedidos Concluídos        : 65                                               ║
+observer  | ║ Tempo Total / Espera Med. : 43.82 s | Espera Mediana Média: 643.60   ms      ║
+observer  | ║ Custo de Mensagens        : 395     tokens (6.08/entrada) | 130 instr.        ║
+observer  | [1;36m╠══════════╦═════════════════╦═══════════════════════╦═════════════════════════╣
+observer  | ║ Nó / Par ║ Acessos Feitos  ║ Espera Mediana (ms)   ║ Tokens Repassados       ║
+observer  | ╠══════════╬═════════════════╬═══════════════════════╬═════════════════════════╣
+observer  | [0m║ P0  (C0 )║      25 acessos ║         723.54 ms     ║              48 msgs    ║
+observer  | ║ P1  (C1 )║      10 acessos ║         611.96 ms     ║              98 msgs    ║
+observer  | ║ P2  (C2 )║      10 acessos ║         521.04 ms     ║              53 msgs    ║
+observer  | ║ P3  (C3 )║      10 acessos ║         973.56 ms     ║              98 msgs    ║
+observer  | ║ P4  (C4 )║      10 acessos ║         387.91 ms     ║              98 msgs    ║
+observer  | [1;36m╚══════════╩═════════════════╩═══════════════════════╩═════════════════════════╝
+observer  | [0m
+ Container client4 Stopped 
+ Container node2 Stopping 
+ Container node0 Stopping 
+ Container node1 Stopping 
+ Container node3 Stopping 
+ Container node4 Stopping 
+[Kclient4 exited with code 0
+node0     | [0m
+[Kobserver exited with code 0
+ Container node1 Stopped 
+[Knode1 exited with code 0
+ Container node2 Stopped 
+[Knode2 exited with code 0
+ Container node0 Stopped 
+[Knode0 exited with code 0
+ Container node3 Stopped 
+[Knode3 exited with code 0
+ Container node4 Stopped 
+ Container observer Stopping 
+[Knode4 exited with code 0
+ Container observer Stopped 

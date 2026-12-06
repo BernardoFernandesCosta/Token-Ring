@@ -1,0 +1,2 @@
+run_name,exp_type,num_nodes,max_permits,sync_enabled,base_seed,total_accesses,total_violations,max_active_observed,total_time_s,avg_median_wait_ms,total_token_msgs,msgs_per_entry,instrumentation_msgs
+semaphore_k3_rep1,semaphore_k3,5,3,1,101,60,0,3,12.588,355.045,424,7.067,120

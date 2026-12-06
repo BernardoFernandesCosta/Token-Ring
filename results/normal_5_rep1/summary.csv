@@ -1,0 +1,2 @@
+run_name,exp_type,num_nodes,max_permits,sync_enabled,base_seed,total_accesses,total_violations,max_active_observed,total_time_s,avg_median_wait_ms,total_token_msgs,msgs_per_entry,instrumentation_msgs
+normal_5_rep1,normal_5,5,1,1,101,50,0,1,43.367,197.359,1127,22.540,100

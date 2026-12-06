@@ -3,10 +3,18 @@ services:
     build: .
     container_name: observer
     command: ./bin/observer
-    networks:
-      - cluster_sync_net
+    volumes:
+      - ./results:/results
+    environment:
+      - NUM_NODES=${NUM_NODES:-5}
+      - MAX_PERMITS=${NUM_TOKENS:-1}
+      - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - BASE_SEED=${BASE_SEED:-42}
+      - RUN_NAME=${RUN_NAME:-default_run}
+      - EXP_TYPE=${EXP_TYPE:-normal}
+      - RESULTS_DIR=/results
+    networks: [cluster_sync_net]
 
-  # ================= CLUSTER SYNC (5 GERENCIADORES EM ANEL) =================
   node0:
     build: .
     container_name: node0
@@ -16,6 +24,9 @@ services:
       - NEXT_HOST=node1
       - OBSERVER_HOST=observer
       - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [observer]
     networks: [cluster_sync_net]
 
@@ -28,6 +39,9 @@ services:
       - NEXT_HOST=node2
       - OBSERVER_HOST=observer
       - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [observer]
     networks: [cluster_sync_net]
 
@@ -40,6 +54,9 @@ services:
       - NEXT_HOST=node3
       - OBSERVER_HOST=observer
       - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [observer]
     networks: [cluster_sync_net]
 
@@ -52,6 +69,9 @@ services:
       - NEXT_HOST=node4
       - OBSERVER_HOST=observer
       - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [observer]
     networks: [cluster_sync_net]
 
@@ -61,13 +81,15 @@ services:
     command: ./bin/node
     environment:
       - NODE_ID=4
-      - NEXT_HOST=node0
+      - NEXT_HOST=${NODE4_NEXT_HOST:-node0}
       - OBSERVER_HOST=observer
       - SYNC_ENABLED=${SYNC_ENABLED:-1}
+      - NUM_TOKENS=${NUM_TOKENS:-1}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [observer]
     networks: [cluster_sync_net]
 
-  # ================= 5 CLIENTES ISOLADOS =================
   client0:
     build: .
     container_name: client0
@@ -78,6 +100,8 @@ services:
       - NUM_REQUESTS=${C0_REQS:-12}
       - MIN_SLEEP_MS=${C0_MIN_SLEEP:-1000}
       - MAX_SLEEP_MS=${C0_MAX_SLEEP:-5000}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [node0, node1, node2, node3, node4]
     networks: [cluster_sync_net]
 
@@ -91,6 +115,8 @@ services:
       - NUM_REQUESTS=${OTHER_REQS:-12}
       - MIN_SLEEP_MS=${MIN_SLEEP_MS:-1000}
       - MAX_SLEEP_MS=${MAX_SLEEP_MS:-5000}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [node0, node1, node2, node3, node4]
     networks: [cluster_sync_net]
 
@@ -104,6 +130,8 @@ services:
       - NUM_REQUESTS=${OTHER_REQS:-12}
       - MIN_SLEEP_MS=${MIN_SLEEP_MS:-1000}
       - MAX_SLEEP_MS=${MAX_SLEEP_MS:-5000}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [node0, node1, node2, node3, node4]
     networks: [cluster_sync_net]
 
@@ -117,6 +145,8 @@ services:
       - NUM_REQUESTS=${OTHER_REQS:-12}
       - MIN_SLEEP_MS=${MIN_SLEEP_MS:-1000}
       - MAX_SLEEP_MS=${MAX_SLEEP_MS:-5000}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [node0, node1, node2, node3, node4]
     networks: [cluster_sync_net]
 
@@ -130,6 +160,8 @@ services:
       - NUM_REQUESTS=${OTHER_REQS:-12}
       - MIN_SLEEP_MS=${MIN_SLEEP_MS:-1000}
       - MAX_SLEEP_MS=${MAX_SLEEP_MS:-5000}
+      - VERBOSE_LOGS=${VERBOSE_LOGS:-0}
+      - BASE_SEED=${BASE_SEED:-42}
     depends_on: [node0, node1, node2, node3, node4]
     networks: [cluster_sync_net]
 
